@@ -1,0 +1,20 @@
+{
+  "config": {
+    "puntoDeVenta": 3,
+    "cuit": "23388359749",
+    "razonSocial": "ISEAS FEDERICO",
+    "domicilio": "Casalins 1318 - Chascomus, Buenos Aires",
+    "iibb": "23388359749",
+    "inicioActividades": "01/09/2021"
+  },
+  "clientes": [
+    {
+      "id": 1775338926954,
+      "nombre": "CANOSA JORGE DEOLINDO",
+      "cuit": "20268425978",
+      "situacion": "IVA Exento",
+      "condIVA": 4,
+      "docTipo": 80
+    }
+  ]
+}
