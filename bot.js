@@ -184,11 +184,14 @@ function parseDate(s) {
     display: `${String(dd).padStart(2,'0')}/${String(mm).padStart(2,'0')}/${yyyy}`,
   };
 }
+
 function todayParsed() {
-  const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+  // Forzar zona horaria de Argentina (UTC-3, sin DST)
+  const d = new Date(Date.now() - 3 * 60 * 60 * 1000);
   const [yyyy, mm, dd] = d.toISOString().split('T')[0].split('-');
   return { ok: true, afipInt: parseInt(`${yyyy}${mm}${dd}`), display: `${dd}/${mm}/${yyyy}` };
 }
+
 function randomPrice() {
   return (Math.floor(Math.random() * 151) + 50) * 10;
 }
