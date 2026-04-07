@@ -595,10 +595,10 @@ async function emitirFactura(chatId, s, db) {
     const caeVtoDisplay = `${cd}/${cm}/${cy}`;
     const inicioAct     = db.config.inicioActividades || '01/01/2020';
     const totalAmt      = parseFloat(precio.toFixed(2));
-    const nro_num       = parseInt(res.voucher_number, 10);
+    const nro_num 		= Number(res.voucher_number);
 
     const pdfBodyStr = JSON.stringify({
-      file_name: `factura-c-${nro}.pdf`,
+      file_name: `FC-${nro}-CUIT${process.env.AFIP_CUIT}-${hoy.display.replace(/\//g,'-')}.pdf`,
       template: {
         name: 'invoice-c',
         params: {
