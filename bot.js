@@ -583,7 +583,7 @@ async function emitirFactura(chatId, s, db) {
     console.log('voucherData:', JSON.stringify(voucherData, null, 2));
 
     const res = await afip.ElectronicBilling.createNextVoucher(voucherData);
-    const nro = `${String(pdv).padStart(4,'0')}-${String(res.voucher_number).padStart(8,'0')}`;
+    const nro = `${String(pdv).padStart(4,'0')}-${String(nro_num).padStart(8,'0')}`;
 
     log('INFO', 'factura_emitida', { chatId, nro, cae: res.CAE, total: precio, receptor: receptor.nombre });
     bot.sendMessage(chatId,
@@ -595,7 +595,7 @@ async function emitirFactura(chatId, s, db) {
     const caeVtoDisplay = `${cd}/${cm}/${cy}`;
     const inicioAct     = db.config.inicioActividades || '01/01/2020';
     const totalAmt      = parseFloat(precio.toFixed(2));
-    const nro_num 		= Number(res.voucher_number);
+    const nro_num 		= await afip.ElectronicBilling.getLastVoucher(pdv, 11);
 
     const pdfBodyStr = JSON.stringify({
       file_name: `FC-${nro}-CUIT${process.env.AFIP_CUIT}-${hoy.display.replace(/\//g,'-')}.pdf`,
