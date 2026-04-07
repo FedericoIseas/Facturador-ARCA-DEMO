@@ -184,14 +184,12 @@ function parseDate(s) {
     display: `${String(dd).padStart(2,'0')}/${String(mm).padStart(2,'0')}/${yyyy}`,
   };
 }
-
 function todayParsed() {
   // Forzar zona horaria de Argentina (UTC-3, sin DST)
   const d = new Date(Date.now() - 3 * 60 * 60 * 1000);
   const [yyyy, mm, dd] = d.toISOString().split('T')[0].split('-');
   return { ok: true, afipInt: parseInt(`${yyyy}${mm}${dd}`), display: `${dd}/${mm}/${yyyy}` };
 }
-
 function randomPrice() {
   return (Math.floor(Math.random() * 151) + 50) * 10;
 }
@@ -659,11 +657,23 @@ async function emitirFactura(chatId, s, db) {
     sendMainMenu(chatId);
 
   } catch (err) {
-    const detail = err?.data?.data_errors
-      ? JSON.stringify(err.data.data_errors, null, 2)
-      : (err.message || JSON.stringify(err));
-    log('ERROR', 'factura_error', { chatId, error: detail });
-    console.error('Error:', detail);
+    // Loguear el error completo para diagnóstico
+    const errFull = {
+      message:    err?.message,
+      status:     err?.response?.status,
+      statusText: err?.response?.statusText,
+      data:       err?.response?.data,
+      afipErrors: err?.data,
+    };
+    console.error('Error completo:', JSON.stringify(errFull, null, 2));
+    log('ERROR', 'factura_error', { chatId, ...errFull });
+
+    // Armar mensaje legible
+    let detail = 'Error desconocido';
+    if (err?.response?.data)          detail = JSON.stringify(err.response.data, null, 2);
+    else if (err?.data?.data_errors)  detail = JSON.stringify(err.data.data_errors, null, 2);
+    else if (err?.message)            detail = err.message;
+
     clearSession(chatId);
     bot.sendMessage(chatId, `❌ Error:\n${detail}`);
     sendMainMenu(chatId);
